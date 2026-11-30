@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "author": "IoT Lab 6",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_light",
+      "top": -90,
+      "left": 150,
+      "attrs": { "color": "red", "label": "LIGHT / RELAY 1 (GPIO 2)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_fan",
+      "top": -90,
+      "left": 230,
+      "attrs": { "color": "blue", "label": "FAN (GPIO 4)" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": 50,
+      "left": 180,
+      "attrs": { "temperature": "28.5", "humidity": "65" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": 180,
+      "left": 180,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.1", "led_light:C", "black", [ "v0" ] ],
+    [ "esp:D2", "led_light:A", "red", [ "v0" ] ],
+    [ "esp:GND.1", "led_fan:C", "black", [ "v0" ] ],
+    [ "esp:D4", "led_fan:A", "blue", [ "v0" ] ],
+    [ "esp:3V3", "dht:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.2", "dht:GND", "black", [ "v0" ] ],
+    [ "esp:D15", "dht:SDA", "green", [ "v0" ] ],
+    [ "esp:3V3", "ldr:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.2", "ldr:GND", "black", [ "v0" ] ],
+    [ "esp:D34", "ldr:AO", "orange", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
